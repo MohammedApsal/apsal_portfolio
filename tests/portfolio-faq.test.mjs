@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { PORTFOLIO_SYSTEM_PROMPT } from "../src/lib/ai/portfolio-knowledge.server.ts";
 import {
   answerPortfolioQuestion,
   PORTFOLIO_CONTACT,
@@ -18,7 +19,9 @@ test("common contact questions return working public links without a provider", 
   ]) {
     assert.equal(answerPortfolioQuestion(question), PORTFOLIO_CONTACT_ANSWER, question);
   }
-  assert.match(PORTFOLIO_CONTACT_ANSWER, /mailto:mohammed@apsalautomation\.com/);
+  assert.equal(PORTFOLIO_CONTACT.email, "mohammedapsal16@gmail.com");
+  assert.ok(PORTFOLIO_CONTACT_ANSWER.includes("mailto:" + PORTFOLIO_CONTACT.email));
+  assert.ok(PORTFOLIO_SYSTEM_PROMPT.includes(PORTFOLIO_CONTACT.email));
   assert.match(PORTFOLIO_CONTACT_ANSWER, /tel:\+919952337599/);
   assert.ok(PORTFOLIO_CONTACT_ANSWER.includes(PORTFOLIO_CONTACT.whatsappUrl));
   assert.ok(PORTFOLIO_CONTACT_ANSWER.includes(PORTFOLIO_CONTACT.contactUrl));
@@ -77,4 +80,30 @@ test("keywords inside unrelated, negative, ambiguous or multi-intent requests do
   ]) {
     assert.equal(answerPortfolioQuestion(question), null, question);
   }
+});
+
+test("HR leave questions explain the human decision and link to the fictional example", () => {
+  const link = PORTFOLIO_CONTACT.projectsUrl + "/hr-leave";
+  for (const question of [
+    "Tell me about the HR leave bot",
+    "How does his leave assistant work?",
+    "Show me the HR leave demo",
+  ]) {
+    const answer = answerPortfolioQuestion(question);
+    assert.ok(answer?.includes(link));
+    assert.match(answer, /HR makes the decision/);
+    assert.match(answer, /leave balance/);
+    assert.match(answer, /linkedin\.com\/posts\/mohammedapsal16_[^?\s]+7535713374207381505-AyK4\//);
+    assert.match(answer, /sends no messages/);
+  }
+  assert.ok(answerPortfolioQuestion("What AI projects has he built?")?.includes(link));
+  assert.equal(answerPortfolioQuestion("Can you approve my leave request?"), null);
+});
+
+test("web project questions include the four collaborative case studies", () => {
+  const result = answerPortfolioQuestion("What websites has he built?");
+  for (const slug of ["nskill-india", "dkn-infra", "silicon-vista", "sm-enterprises"]) {
+    assert.ok(result?.includes(PORTFOLIO_CONTACT.projectsUrl + "/" + slug));
+  }
+  assert.match(answerPortfolioQuestion("Who is Apsal?"), /Full-Stack Developer/);
 });

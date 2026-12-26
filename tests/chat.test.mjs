@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { handleChat, chatFailureCategory } from "../src/lib/ai/chat-handler.server.ts";
+import { PORTFOLIO_CONTACT } from "../src/lib/portfolio-contact.ts";
 
 const user = (text) => ({ id: "visitor-1", role: "user", parts: [{ type: "text", text }] });
 const request = (messages = [user("How can I contact him?")], options = {}) =>
@@ -35,7 +36,7 @@ test("contact FAQ works without any provider or API key and finishes a valid UI 
   assert.equal(response.status, 200);
   assert.match(response.headers.get("content-type"), /text\/event-stream/);
   const events = await chunks(response);
-  assert.match(answer(events), /mohammed@apsalautomation\.com/);
+  assert.ok(answer(events).includes(PORTFOLIO_CONTACT.email));
   assert.equal(called, false);
   assert.equal(events[0].type, "start");
   assert.equal(events.at(-1).type, "finish");
@@ -99,7 +100,7 @@ test("quota and wrapped provider failures keep contact details and never expose 
   );
   assert.deepEqual(reported, ["primary_quota", "quota"]);
   assert.match(answer(events), /temporarily busy/);
-  assert.match(answer(events), /mohammed@apsalautomation\.com/);
+  assert.ok(answer(events).includes(PORTFOLIO_CONTACT.email));
   assert.doesNotMatch(JSON.stringify(events), /DO-NOT-LEAK/);
   assert.equal(
     events.some((event) => event.type === "error"),
@@ -123,7 +124,7 @@ test("partial and empty provider failures still end with actionable fallback", a
       ),
     );
     assert.match(answer(events), /couldn't complete a custom AI answer/);
-    assert.match(answer(events), /mohammed@apsalautomation\.com/);
+    assert.ok(answer(events).includes(PORTFOLIO_CONTACT.email));
     assert.equal(events.at(-1).type, "finish");
   }
 });
@@ -217,7 +218,7 @@ test("long assistant history does not break the next question", async () => {
   ];
   const response = await handleChat(request(history), {});
   assert.equal(response.status, 200);
-  assert.match(answer(await chunks(response)), /mohammed@apsalautomation\.com/);
+  assert.ok(answer(await chunks(response)).includes(PORTFOLIO_CONTACT.email));
 });
 
 test("a busy primary model falls back before emitting text", async () => {

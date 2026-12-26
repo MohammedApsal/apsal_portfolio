@@ -79,11 +79,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Mohammed Apsal M | AI Automation Specialist" },
+      { title: "Mohammed Apsal M | AI Automation Specialist & Full-Stack Developer" },
       {
         name: "description",
         content:
-          "AI automation for business, including n8n workflows, AI assistants, lead qualification, and CRM integrations.",
+          "Mohammed Apsal M builds websites, mobile apps, online stores and AI automations in Chennai.",
       },
       { name: "author", content: "Mohammed Apsal M" },
       { property: "og:type", content: "website" },
@@ -95,12 +95,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: appCss,
       },
       { rel: "stylesheet", href: portfolioCss },
-      { rel: "icon", href: "/favicon.svg?v=ma-1", type: "image/svg+xml" },
+      { rel: "icon", href: "/favicon.ico?v=apsal-1", sizes: "16x16 32x32 48x48" },
+      { rel: "icon", href: "/favicon.svg?v=apsal-1", type: "image/svg+xml", sizes: "any" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Instrument+Sans:wght@400;500;600;700&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=DM+Serif+Display:ital@1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Instrument+Sans:wght@400;500;600;700&display=swap",
       },
     ],
   }),

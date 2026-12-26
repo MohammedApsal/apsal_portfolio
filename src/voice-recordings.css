@@ -3,89 +3,64 @@
 }
 
 .voice-recordings__heading {
-  max-width: 75ch;
-  margin-bottom: 1.75rem;
-}
-
-.voice-recordings__eyebrow {
-  margin: 0 0 0.7rem;
-  color: #91bcf5;
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.045em;
+  max-width: 62ch;
+  margin-bottom: clamp(20px, 3vw, 32px);
 }
 
 .voice-recordings__heading h2 {
-  margin: 0;
-  color: #edf3ff;
-  font-size: clamp(1.4rem, 3vw, 1.9rem);
-  line-height: 1.25;
+  font-size: clamp(2rem, 4.1vw, 3.55rem);
+  font-weight: 600;
+  line-height: 1.06;
+  text-wrap: balance;
 }
 
-.voice-recordings__heading > p:not(.voice-recordings__eyebrow) {
-  margin: 0.9rem 0 0;
-  color: #aebdd4;
-  font-size: 0.9rem;
-  line-height: 1.7;
-}
-
-.voice-recordings__heading > p.voice-recordings__caption-note {
-  margin-top: 0.5rem;
-  color: #91a4c0;
-  font-size: 0.78rem;
+.voice-recordings__heading p,
+.voice-recordings__description {
+  margin-top: 12px;
+  color: var(--muted-foreground);
+  font-size: 1rem;
+  line-height: 1.55;
 }
 
 .voice-recordings__grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   align-items: start;
-  gap: 1.5rem;
+  gap: clamp(16px, 2.2vw, 30px);
 }
 
 .voice-recordings__card {
+  scroll-margin-top: var(--section-scroll-offset);
   min-width: 0;
-  padding: clamp(1rem, 2.4vw, 1.5rem);
-  border: 1px solid rgb(108 153 218 / 20%);
-  border-radius: 1.25rem;
-  background: linear-gradient(140deg, rgb(35 61 94 / 21%), rgb(74 52 113 / 8%) 80%), #0d1420;
+  padding: clamp(16px, 2.5vw, 32px);
+  background: var(--portfolio-mint);
 }
 
-.voice-recordings__card-heading {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  margin-bottom: 1rem;
+.voice-recordings__card + .voice-recordings__card {
+  background: var(--portfolio-violet);
 }
 
-.voice-recordings__number {
-  color: #8bb8f6;
-  font-size: 0.75rem;
+.voice-recordings .voice-recordings__card h3 {
+  margin-bottom: 4px;
+  font-size: clamp(1.45rem, 2.55vw, 2.2rem);
   font-weight: 600;
-  letter-spacing: 0.035em;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+.voice-recordings__duration,
+.voice-recordings__limitation {
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+  line-height: 1.5;
 }
 
 .voice-recordings__duration {
-  padding: 0.3rem 0.6rem;
-  border: 1px solid rgb(130 153 202 / 22%);
-  border-radius: 999px;
-  color: #b7c9e5;
-  font-size: 0.7rem;
   font-variant-numeric: tabular-nums;
 }
 
-.voice-recordings__card h3 {
-  margin: 0;
-  color: #edf3ff;
-  font-size: clamp(1.05rem, 2vw, 1.25rem);
-  line-height: 1.35;
-}
-
 .voice-recordings__description {
-  margin: 0.65rem 0 1.15rem;
-  color: #aebdd4;
-  font-size: 0.85rem;
-  line-height: 1.65;
+  margin-bottom: 16px;
 }
 
 .voice-recordings__video {
@@ -93,22 +68,17 @@
   width: 100%;
   height: auto;
   aspect-ratio: 16 / 9;
-  border: 1px solid rgb(130 153 202 / 18%);
-  border-radius: 0.75rem;
-  background: #070c14;
+  background: var(--portfolio-ink);
+  color-scheme: dark;
   object-fit: contain;
 }
 
 .voice-recordings__footer {
   display: flex;
   align-items: flex-start;
-  justify-content: space-between;
   flex-wrap: wrap;
-  gap: 0.8rem 1.25rem;
-  margin-top: 1rem;
-  color: #b9c8df;
-  font-size: 0.78rem;
-  line-height: 1.65;
+  gap: 0 20px;
+  margin-top: 8px;
 }
 
 .voice-recordings__transcript {
@@ -116,56 +86,55 @@
   min-width: 0;
 }
 
-.voice-recordings__transcript summary {
-  width: fit-content;
-  color: #c3d8fa;
-  cursor: pointer;
-}
-
-.voice-recordings__transcript > div {
-  margin-top: 1rem;
-}
-
 .voice-recordings__transcript[open] {
   flex-basis: 100%;
 }
 
-.voice-recordings__transcript p {
-  margin: 0 0 0.9rem;
-}
-
-.voice-recordings__transcript strong {
-  color: #dce9ff;
-  font-weight: 600;
-}
-
+.voice-recordings__transcript summary,
 .voice-recordings__download {
-  color: #c3d8fa;
-  text-underline-offset: 0.2em;
+  width: fit-content;
+  min-height: 44px;
+  padding-block: 10px;
+  font-size: 0.95rem;
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 0.23em;
+  cursor: pointer;
 }
 
+.voice-recordings__transcript summary:hover,
 .voice-recordings__download:hover {
-  color: #fff;
-  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+
+.voice-recordings__transcript > div {
+  padding-block: 8px 14px;
+  line-height: 1.65;
+}
+
+.voice-recordings__transcript p + p {
+  margin-top: 12px;
 }
 
 .voice-recordings__limitation {
-  margin: 1.1rem 0 0;
-  max-width: 95ch;
-  color: #91a4c0;
-  font-size: 0.78rem;
-  line-height: 1.7;
+  max-width: 75ch;
+  margin-top: 16px;
 }
 
-.voice-recordings__video:focus-visible,
-.voice-recordings__transcript summary:focus-visible,
-.voice-recordings__download:focus-visible {
-  outline: 2px solid #82b6ff;
-  outline-offset: 4px;
-}
+@media (min-width: 900px) {
+  .voice-recordings__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 0;
+    align-items: stretch;
+  }
 
-@media (width <= 420px) {
-  .voice-recordings__footer {
-    flex-direction: column;
+  .voice-recordings__card {
+    display: grid;
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+  }
+
+  .voice-recordings__card-intro {
+    align-self: start;
   }
 }

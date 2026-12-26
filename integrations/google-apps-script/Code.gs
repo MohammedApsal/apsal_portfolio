@@ -2,7 +2,7 @@
 var PORTFOLIO_CONFIG = {
   spreadsheetId: "1vtrkhfXy_XevIxgG284C0fds4ks7t-zw9SG0k-ZyCds",
   sheetName: "Leads",
-  notificationEmail: "mohammed@apsalautomation.com",
+  notificationEmail: "mohammedapsal16@gmail.com",
 };
 var PORTFOLIO_HEADERS = [
   "Submission ID", "Received At", "Name", "Company", "Email", "WhatsApp", "Service",

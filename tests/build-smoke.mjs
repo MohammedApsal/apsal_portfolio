@@ -14,12 +14,26 @@ const html = await response.text();
 assert.equal((html.match(/<h1[ >]/g) || []).length, 1);
 assert.match(html, /Mohammed Apsal M \| AI Automation Specialist/);
 assert.match(html, /Request a Free Consultation/);
-assert.match(html, /mailto:mohammed@apsalautomation\.com/);
-assert.doesNotMatch(html, /mohammedapsal16@gmail\.com/);
+assert.match(html, /mailto:mohammedapsal16@gmail\.com/);
 assert.match(html, /<h1><span>AI automation<\/span>/);
-assert.equal((html.match(/digital marketing/gi) || []).length, 1);
-assert.match(html, /I also work on digital marketing and build my personal brand\./);
-assert.match(html, /Architecture preview — built workflow, testing in progress/);
+assert.match(html, /Full-Stack Developer/i);
+assert.match(html, /Digital marketing/);
+assert.doesNotMatch(html.match(/<h1>.*?<\/h1>/s)?.[0] ?? "", /marketing/i);
+for (const id of [
+  "about",
+  "experience",
+  "skills",
+  "portfolio",
+  "services",
+  "values",
+  "contact",
+  "process",
+]) {
+  assert.ok(html.includes('id="' + id + '"'), "Missing section " + id);
+}
+assert.match(html, /href="\/resume.pdf"/);
+assert.match(html, /personal brand/);
+assert.match(html, /Recorded browser tests · Further testing in progress/);
 assert.match(html, /rel="canonical" href="https:\/\/apsalautomation.com\/"/);
 assert.match(html, /<a\b[^>]*href="\/projects"[^>]*>\s*Projects\s*<\/a>/);
 const projectCards = (document) =>
@@ -27,8 +41,9 @@ const projectCards = (document) =>
     match[1].split(/\s+/).includes("project-card"),
   ).length;
 assert.equal(projectCards(html), 0, "Detailed project cards should live on the projects page");
-assert.equal((html.match(/class="selected-work-card panel"/g) || []).length, 3);
-assert.equal((html.match(/class="service-card panel"/g) || []).length, 3);
+assert.equal((html.match(/class="selected-work-card panel"/g) || []).length, 4);
+assert.ok(html.includes('href="/projects/hr-leave"'));
+assert.equal((html.match(/class="service-card panel"/g) || []).length, 7);
 assert.match(html, /<details class="optional-fields form-wide">/);
 assert.match(html, /Project description \*/);
 assert.match(html, /I’ll review your request and reply to arrange a free consultation\./);
@@ -46,14 +61,19 @@ const projectsHtml = await projectsResponse.text();
 assert.equal((projectsHtml.match(/<h1[ >]/g) || []).length, 1);
 assert.match(projectsHtml, /rel="canonical" href="https:\/\/apsalautomation.com\/projects"/);
 assert.match(projectsHtml, /id="case-studies"/);
-assert.equal(projectCards(projectsHtml), 5);
+assert.equal(projectCards(projectsHtml), 10);
 assert.doesNotMatch(projectsHtml, /sample-campaign|Property Lead Campaign Strategy/);
 assert.doesNotMatch(projectsHtml, /class="case-study-stack"/);
 assert.doesNotMatch(projectsHtml, /<h[23][^>]*>Testing &amp; evidence/);
 assert.doesNotMatch(projectsHtml, /Explore the architecture/);
 
 const projectPages = [
+  ["nskill-india", "NSkill India"],
+  ["dkn-infra", "DKN Infra"],
+  ["silicon-vista", "Silicon Vista"],
+  ["sm-enterprises", "SM Enterprises"],
   ["enquiry-automation", "Website Enquiry Capture &amp; Notification Automation"],
+  ["hr-leave", "HR Leave Assistant"],
   ["lead-generation", "Local Business Research Automation"],
   ["real-estate", "Real Estate Lead Qualification"],
   ["rag-support", "RAG-Powered Customer Support"],
@@ -77,6 +97,18 @@ for (const [id, title] of projectPages) {
     detailHtml.includes(`rel="canonical" href="${origin}${path}"`),
     "Incorrect case-study canonical on " + path,
   );
+  const sites = {
+    "nskill-india": "https://nskillindia.in/",
+    "dkn-infra": "https://www.dkninfra.com/",
+    "silicon-vista": "https://siliconvista.in/",
+    "sm-enterprises": "https://smenterprisesonline.in/",
+  };
+  if (sites[id]) {
+    for (const page of [html, projectsHtml, detailHtml])
+      assert.ok(page.includes('href="' + sites[id] + '"'));
+    assert.match(detailHtml, /Ragul Sankar/);
+    assert.doesNotMatch(detailHtml, /View Workflow Image/);
+  }
   assert.match(detailHtml, /Back to Projects/);
   assert.match(detailHtml, /Request a Free Consultation/);
   assert.equal(projectCards(detailHtml), 0, "Case-study route should not repeat overview cards");
@@ -92,12 +124,34 @@ assert.equal(missingResponse.status, 404, "Unknown projects must return a real H
 const missingHtml = await missingResponse.text();
 assert.match(missingHtml, /Page not found/);
 assert.doesNotMatch(missingHtml, /rel="canonical"/);
-const architectureLink = [...html.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/g)].find((match) =>
-  match[2].includes("View Voice Assistant Project"),
+const bookingDemoLink = [...html.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/g)].find((match) =>
+  match[2].includes("Watch the booking demo"),
 );
-assert.ok(architectureLink, "Missing voice architecture link");
-assert.match(architectureLink[1], /href="\/projects\/voice-assistant-project"/);
-assert.doesNotMatch(architectureLink[1], /target="_blank"/);
+assert.ok(bookingDemoLink, "Missing booking demo link");
+assert.match(bookingDemoLink[1], /href="\/projects\/voice-assistant-project#voice-booking"/);
+assert.doesNotMatch(bookingDemoLink[1], /target="_blank"/);
+
+const leaveHtml = documents.get("/projects/hr-leave");
+assert.match(leaveHtml, /HR approves or rejects the request/);
+assert.match(leaveHtml, /Fictional request. No messages are sent/);
+assert.match(leaveHtml, /WhatsApp or Telegram/);
+assert.match(leaveHtml, /Recorded WhatsApp demo · 2:27/);
+for (const page of [html, projectsHtml, leaveHtml]) {
+  const demoLinks = [...page.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/g)].filter((match) =>
+    match[1].includes("7535713374207381505"),
+  );
+  assert.equal(demoLinks.length, 1, "Expected one HR recording link");
+  const [, attributes, text] = demoLinks[0];
+  assert.ok(
+    attributes.includes(
+      'href="https://www.linkedin.com/posts/mohammedapsal16_aiautomation-hrautomation-whatsappautomation-ugcPost-7535713374207381505-AyK4/"',
+    ),
+  );
+  assert.match(attributes, /target="_blank"/);
+  assert.match(attributes, /rel="noopener noreferrer"/);
+  assert.match(text, /Watch on LinkedIn/);
+}
+assert.doesNotMatch(leaveHtml, /docs\.google\.com\/spreadsheets|webhookId|chatId/);
 
 const enquiryHtml = documents.get("/projects/enquiry-automation");
 assert.match(enquiryHtml, /Static workflow preview/);
@@ -144,6 +198,8 @@ assert.doesNotMatch(recording, /autoPlay|autoplay/);
 assert.match(enquiryHtml, /Recorded internal test · 17 October 2026/);
 assert.match(enquiryHtml, /Silent walkthrough · edited for privacy/);
 for (const [path, document] of documents) {
+  assert.doesNotMatch(document, /mohammed@apsalautomation\.com/i, path);
+  assert.match(document, /href="mailto:mohammedapsal16@gmail\.com"/, path);
   assert.doesNotMatch(document, /Apsal M\./i, "Use the name without a trailing dot on " + path);
   if (!["/projects/enquiry-automation", "/projects/voice-assistant-project"].includes(path)) {
     assert.doesNotMatch(
@@ -244,6 +300,8 @@ for (const image of images) {
 }
 for (const path of [
   "/social-preview.png",
+  "/resume.pdf",
+  "/demos/voice-booking.mp3",
   "/favicon.svg",
   "/favicon.ico",
   "/robots.txt",
@@ -305,10 +363,10 @@ const chat = await server.fetch(
   {},
 );
 assert.equal(chat.status, 200);
-assert.match(await chat.text(), /mohammed@apsalautomation\.com/);
+assert.match(await chat.text(), /mailto:mohammedapsal16@gmail\.com/);
 console.log("Built homepage: 200; one h1; current title, canonical and voice status verified.");
 console.log(
-  "Built projects overview and five direct case studies: 200; one h1 and correct canonical each.",
+  "Built projects overview and ten direct case studies: 200; one h1 and correct canonical each.",
 );
 console.log(
   "Unknown case study: 404 without a misleading canonical; legacy hash fallback IDs and direct case links verified.",
@@ -320,12 +378,14 @@ console.log(
   "One enquiry recording and two voice browser demos: native controls, metadata preload, posters, captions and emitted media verified.",
 );
 console.log(
-  "Three homepage highlights, three services, optional form details and voice case-study link verified.",
+  "Four websites, four AI highlights, seven services, optional form details and booking demo link verified.",
 );
 console.log(
-  "Navigation targets and sitemap across all seven routes and " +
+  "Navigation targets and sitemap across all twelve routes and " +
     images.length +
-    " image paths verified against " + (isNetlify ? "Netlify" : "Vercel") + " output.",
+    " image paths verified against " +
+    (isNetlify ? "Netlify" : "Vercel") +
+    " output.",
 );
 console.log("Built enquiry API: 503 when unconfigured; 400 for invalid input.");
 console.log("Built chat API: contact FAQ works without provider credentials.");

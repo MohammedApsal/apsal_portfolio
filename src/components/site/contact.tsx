@@ -11,9 +11,18 @@ import {
 } from "lucide-react";
 import { enquirySchema, INDUSTRY_OPTIONS, BUDGET_OPTIONS, type Enquiry } from "@/lib/enquiry";
 import { PORTFOLIO_CONTACT } from "@/lib/portfolio-contact";
+import {
+  serviceChoices,
+  enquiryCategory,
+  prepareEnquiry,
+  type ServiceChoice,
+} from "@/lib/service-choices";
 import { Reveal } from "./reveal";
 import { Heading, Section } from "./section";
-const emptyForm: Enquiry = {
+
+const mapQuery = encodeURIComponent(PORTFOLIO_CONTACT.location);
+
+const emptyForm: Omit<Enquiry, "service"> & { service: ServiceChoice } = {
   name: "",
   company: "",
   email: "",
@@ -24,14 +33,6 @@ const emptyForm: Enquiry = {
   details: "",
   website: "",
 };
-// Keep integration values stable while displaying the automation offers.
-const serviceChoices = [
-  { value: "AI Workflow Automation", label: "Workflow automation" },
-  { value: "CRM Automation", label: "Lead qualification & follow-up" },
-  { value: "AI Agents & Customer Support", label: "AI assistant & customer support" },
-  { value: "AI Voice Assistant", label: "AI voice assistant" },
-  { value: "Not Sure Yet", label: "Not sure yet" },
-] as const;
 type EnquiryField = Exclude<keyof Enquiry, "website">;
 type FieldErrors = Partial<Record<EnquiryField, string>>;
 
@@ -86,7 +87,7 @@ export function Contact() {
     );
 
   const validated = () => {
-    const result = enquirySchema.safeParse(form);
+    const result = enquirySchema.safeParse({ ...form, service: enquiryCategory(form.service) });
     setFeedback(null);
     if (!result.success) {
       const errors: FieldErrors = {};
@@ -101,7 +102,18 @@ export function Contact() {
       }
       return null;
     }
-    return result.data;
+    const data = prepareEnquiry(result.data, form.service);
+    if (data.details.length > 3000) {
+      setFieldErrors({
+        details:
+          "Please shorten the project description by " +
+          (data.details.length - 3000) +
+          " characters.",
+      });
+      focusInvalidField.current = true;
+      return null;
+    }
+    return data;
   };
   const openDraft = () => {
     const data = validated();
@@ -111,7 +123,7 @@ export function Contact() {
       "Business: " + (data.company || "Not provided"),
       "Email: " + data.email,
       "WhatsApp: " + (data.whatsapp || "Not provided"),
-      "Service: " + data.service,
+      "Service: " + form.service,
       "Industry: " + data.industry,
       "Budget: " + data.budget,
       "",
@@ -122,7 +134,7 @@ export function Contact() {
       "mailto:" +
       PORTFOLIO_CONTACT.email +
       "?subject=" +
-      encodeURIComponent("Free consultation request — " + data.service) +
+      encodeURIComponent("Free consultation request — " + form.service) +
       "&body=" +
       encodeURIComponent(body);
     setFeedback({
@@ -172,7 +184,8 @@ export function Contact() {
       <div className="contact-layout">
         <div>
           <Heading title="Request a free consultation">
-            Tell me about the process, the tools you use, and where your team gets stuck.
+            Tell me what you want to build or automate. We’ll talk through the scope, timeline and
+            what a first version could look like.
           </Heading>
           <Reveal>
             <div className="contact-details">
@@ -184,10 +197,17 @@ export function Contact() {
                 <Phone size={18} aria-hidden="true" />
                 {PORTFOLIO_CONTACT.phone}
               </a>
-              <p className="contact-location">
+              <a
+                className="contact-location"
+                href={`https://www.google.com/maps/search/?api=1&query=${mapQuery}`}
+                target="_blank"
+                rel="noreferrer"
+              >
                 <MapPin size={18} aria-hidden="true" />
                 {PORTFOLIO_CONTACT.location}
-              </p>
+                <span className="sr-only">Open in Google Maps in a new tab</span>
+                <ArrowUpRight size={15} aria-hidden="true" />
+              </a>
               <div className="flex gap-6 mt-2">
                 <a href={PORTFOLIO_CONTACT.linkedInUrl} target="_blank" rel="noreferrer">
                   <Linkedin size={17} aria-hidden="true" />
@@ -205,9 +225,17 @@ export function Contact() {
               rel="noreferrer"
               className="site-button-secondary mt-8"
             >
-              <MessageCircle size={17} aria-hidden="true" /> Start a WhatsApp Conversation{" "}
+              <MessageCircle size={17} aria-hidden="true" /> Message me on WhatsApp{" "}
               <ArrowUpRight size={15} aria-hidden="true" />
             </a>
+            <iframe
+              className="contact-map"
+              title={`Map of ${PORTFOLIO_CONTACT.location}`}
+              src={`https://www.google.com/maps?q=${mapQuery}&z=11&output=embed`}
+              loading="lazy"
+              referrerPolicy="strict-origin-when-cross-origin"
+              allowFullScreen
+            />
           </Reveal>
         </div>
         <Reveal delay={80}>
@@ -222,7 +250,7 @@ export function Contact() {
           >
             <h3>Tell me about your project</h3>
             <p id="enquiry-help" className="form-help">
-              Tell me what you would like to achieve. Fields marked * are required.
+              Fields marked * are required.
             </p>
             <p id="enquiry-next-step" className="form-help">
               I’ll review your request and reply to arrange a free consultation.
@@ -303,7 +331,7 @@ export function Contact() {
               </div>
               <details className="optional-fields form-wide">
                 <summary>
-                  Add business details <span>(optional)</span>
+                  Add phone, budget and business details <span>(optional)</span>
                 </summary>
                 <div className="form-fields">
                   <div>
@@ -325,7 +353,7 @@ export function Contact() {
                   </div>
                   <div>
                     <label htmlFor="enquiry-whatsapp">
-                      WhatsApp <span>(optional)</span>
+                      WhatsApp number <span>(optional)</span>
                     </label>
                     <input
                       id="enquiry-whatsapp"
@@ -403,7 +431,7 @@ export function Contact() {
                 </>
               ) : (
                 <>
-                  Send Consultation Request <ArrowUpRight size={16} aria-hidden="true" />
+                  Send consultation request <ArrowUpRight size={16} aria-hidden="true" />
                 </>
               )}
             </button>

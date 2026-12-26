@@ -6,8 +6,15 @@
 // You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
+const preset =
+  process.env["NETLIFY"] === "true"
+    ? "netlify"
+    : process.env["NITRO_PRESET"] === "cloudflare-module"
+      ? "cloudflare-module"
+      : "vercel";
+
 export default defineConfig({
-  nitro: { preset: process.env["NETLIFY"] === "true" ? "netlify" : "vercel" },
+  nitro: { preset },
   tanstackStart: {
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this

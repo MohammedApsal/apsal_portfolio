@@ -4,9 +4,9 @@ import { CaseStudies } from "@/components/site/case-studies";
 import { Footer } from "@/components/site/footer";
 import { ChatLauncher } from "@/components/site/chat-launcher";
 
-const title = "AI Automation Projects | Mohammed Apsal M";
+const title = "Websites & AI Automation Projects | Mohammed Apsal M";
 const description =
-  "Mohammed Apsal M builds AI assistants, lead qualification systems, business research, and enquiry workflows.";
+  "Explore four live websites and six AI automation projects by Mohammed Apsal M, including an HR leave assistant and recorded voice demos.";
 const url = "https://apsalautomation.com/projects";
 
 export const Route = createFileRoute("/projects")({

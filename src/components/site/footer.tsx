@@ -6,6 +6,11 @@ const nav = [
   { label: "About", href: "/#about" },
   { label: "Services", href: "/#services" },
   { label: "Projects", href: "/projects" },
+  { label: "Experience", href: "/#experience" },
+  { label: "Skills", href: "/#skills" },
+  { label: "Process", href: "/#process" },
+  { label: "Values", href: "/#values" },
+  { label: "Résumé", href: "/resume.pdf" },
   { label: "Contact", href: "/#contact" },
 ];
 
@@ -22,7 +27,12 @@ export function Footer() {
       <div className="mx-auto grid max-w-7xl gap-10 px-5 sm:px-8 lg:grid-cols-[1.4fr_1fr_1fr]">
         <div>
           <p className="font-display text-xl font-semibold tracking-tight">Mohammed Apsal M</p>
-          <p className="mt-2 text-sm text-muted-foreground">AI Automation Specialist</p>
+          <p className="mt-2 text-sm text-muted-foreground">
+            Full-Stack Developer &amp; AI Automation Specialist
+          </p>
+          <p className="mt-3 text-sm text-muted-foreground">
+            Available for freelance projects and long-term collaborations worldwide.
+          </p>
         </div>
 
         <nav aria-label="Footer">

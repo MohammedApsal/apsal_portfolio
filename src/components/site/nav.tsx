@@ -1,14 +1,14 @@
 import { useEffect, useRef, useState } from "react";
-import { Menu, X } from "lucide-react";
-import { CONSULTATION_CTA } from "@/lib/portfolio-contact";
+import { ArrowUpRight, Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const links = [
   { label: "Projects", href: "/projects" },
   { label: "Services", href: "/#services" },
-  { label: "Process", href: "/#process" },
   { label: "About", href: "/#about" },
-  { label: "Contact", href: "/#contact" },
+  { label: "Experience", href: "/#experience" },
+  { label: "Skills", href: "/#skills" },
+  { label: "Process", href: "/#process" },
 ];
 
 export function SiteNav({ activePage }: { activePage?: "projects" } = {}) {
@@ -32,10 +32,7 @@ export function SiteNav({ activePage }: { activePage?: "projects" } = {}) {
           menuButton.current?.focus();
         }
       }}
-      className={cn(
-        "site-nav fixed top-0 right-0 left-0 z-50 transition-[background-color,border-color,box-shadow] duration-300",
-        scrolled ? "border-b border-border bg-background/70 backdrop-blur-xl" : "bg-transparent",
-      )}
+      className="site-nav fixed top-0 right-0 left-0 z-50"
     >
       <a
         href="#main-content"
@@ -43,15 +40,20 @@ export function SiteNav({ activePage }: { activePage?: "projects" } = {}) {
       >
         Skip to content
       </a>
-      <nav
-        aria-label="Main navigation"
-        className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 sm:px-8"
-      >
-        <a href="/#home" className="font-display text-lg leading-none font-semibold tracking-tight">
-          Mohammed <span className="block">Apsal M</span>
+      <div aria-hidden="true" className="reading-progress" />
+      <nav aria-label="Main navigation" className="site-container">
+        <a
+          href="/#home"
+          onClick={() => setOpen(false)}
+          className="wordmark"
+          aria-label="Apsal Automation home"
+        >
+          <svg viewBox="0 0 46 40" width="42" height="36" fill="currentColor" aria-hidden="true">
+            <path d="M0 37 17 3H27L10 37Zm15 0L29.5 8 44 37H33l-4-9-4.5 9Z" />
+          </svg>
+          Apsal Automation
         </a>
-
-        <div className="hidden items-center gap-1 lg:flex">
+        <div className="nav-links">
           {links.map((link) => (
             <a
               key={link.href}
@@ -59,7 +61,7 @@ export function SiteNav({ activePage }: { activePage?: "projects" } = {}) {
               aria-current={
                 activePage === "projects" && link.href === "/projects" ? "page" : undefined
               }
-              className="rounded-full px-2.5 py-2 text-sm text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
+              className="nav-link"
             >
               {link.label}
             </a>
@@ -67,11 +69,8 @@ export function SiteNav({ activePage }: { activePage?: "projects" } = {}) {
         </div>
 
         <div className="flex items-center gap-3">
-          <a
-            href="/#contact"
-            className="nav-project-cta hidden rounded-full bg-[image:var(--gradient-primary)] px-5 py-2.5 text-sm font-medium text-primary-foreground transition-shadow hover:shadow-[var(--glow-primary)] sm:inline-flex"
-          >
-            {CONSULTATION_CTA} →
+          <a href="/#contact" onClick={() => setOpen(false)} className="nav-project-cta">
+            Let’s talk <ArrowUpRight size={17} aria-hidden="true" />
           </a>
           <button
             ref={menuButton}
@@ -80,7 +79,7 @@ export function SiteNav({ activePage }: { activePage?: "projects" } = {}) {
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
             onClick={() => setOpen((v) => !v)}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-border bg-surface-2 text-foreground lg:hidden"
+            className="menu-switch"
           >
             {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -91,10 +90,7 @@ export function SiteNav({ activePage }: { activePage?: "projects" } = {}) {
         id="mobile-navigation"
         inert={!open}
         aria-hidden={!open}
-        className={cn(
-          "overflow-hidden border-border bg-background/95 backdrop-blur-xl transition-[max-height,opacity] duration-300 lg:hidden",
-          open ? "max-h-96 border-t opacity-100" : "max-h-0 opacity-0",
-        )}
+        className={cn("nav-drawer", open && "is-open")}
       >
         <div className="flex flex-col px-5 py-3">
           {links.map((link) => (
@@ -105,7 +101,7 @@ export function SiteNav({ activePage }: { activePage?: "projects" } = {}) {
                 activePage === "projects" && link.href === "/projects" ? "page" : undefined
               }
               onClick={() => setOpen(false)}
-              className="rounded-xl px-3 py-3 text-sm text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
+              className="nav-link"
             >
               {link.label}
             </a>

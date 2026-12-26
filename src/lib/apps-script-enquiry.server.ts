@@ -49,5 +49,5 @@ export async function sendAppsScriptEnquiry(
   )
     throw new Error("Unexpected Apps Script response location");
 
-  return send(resultUrl, { method: "GET", redirect: "error", signal });
+  return send(resultUrl, { method: "GET", redirect: "manual", signal });
 }

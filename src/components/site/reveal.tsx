@@ -17,7 +17,12 @@ export function Reveal({
 
   useEffect(() => {
     const node = ref.current;
-    if (!node) return;
+    if (
+      !node ||
+      !("IntersectionObserver" in window) ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    )
+      return;
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
@@ -27,7 +32,7 @@ export function Reveal({
           }
         }
       },
-      { threshold: 0.12, rootMargin: "0px 0px -60px 0px" },
+      { threshold: 0.06, rootMargin: "0px 0px -18px 0px" },
     );
     observer.observe(node);
     return () => observer.disconnect();

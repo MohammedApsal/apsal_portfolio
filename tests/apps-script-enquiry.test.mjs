@@ -4,6 +4,7 @@ import { createHmac, createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import vm from "node:vm";
 import { handleEnquiry } from "../src/lib/enquiry-handler.server.ts";
+import { PORTFOLIO_CONTACT } from "../src/lib/portfolio-contact.ts";
 
 const secret = "test-only-signing-secret-that-is-long-enough";
 const config = {
@@ -56,6 +57,7 @@ test("Apps Script requests are signed server-side and content redirects use a bo
   assert.equal(calls[0].options.redirect, "manual");
   assert.deepEqual(Object.keys(calls[1].options).sort(), ["method", "redirect", "signal"]);
   assert.equal(calls[1].options.method, "GET");
+  assert.equal(calls[1].options.redirect, "manual");
   assert.equal(calls[1].options.signal, calls[0].options.signal);
 });
 
@@ -269,7 +271,7 @@ test("Apps Script saves once before receipt and rejects conflicting retries", ()
   assert.equal(state.locked, false);
   context.sendPendingNotifications();
   assert.equal(state.emails.length, 1);
-  assert.equal(state.emails[0].to, "mohammed@apsalautomation.com");
+  assert.equal(state.emails[0].to, PORTFOLIO_CONTACT.email);
   assert.equal(state.emails[0].replyTo, valid.email);
   assert.equal(state.rows[1][12], "Sent");
   context.sendPendingNotifications();

@@ -1,4 +1,4 @@
-import { GraduationCap, ArrowUpRight } from "lucide-react";
+import { GraduationCap, Download, ArrowUpRight } from "lucide-react";
 import { CONSULTATION_CTA, PORTFOLIO_CONTACT } from "@/lib/portfolio-contact";
 import { Reveal } from "./reveal";
 import { Section } from "./section";
@@ -21,18 +21,20 @@ export function About() {
           </div>
         </Reveal>
         <Reveal className="about-copy">
-          <h2>About me</h2>
+          <h2>Hi, I’m Apsal.</h2>
           <div className="about-introduction">
             <p>
-              I’m Mohammed Apsal M, an <strong>AI Automation Specialist</strong> based in Chennai. I
-              build workflows that connect the tools businesses already use.
+              I’m a <strong>full-stack developer</strong> and{" "}
+              <strong>AI automation specialist</strong> based in Chennai. I work directly with
+              clients, from the first sketch of a screen to the API, database and deployment.
             </p>
             <p>
-              I start with the steps your team repeats every day, then build and test a workflow
-              your team can understand and maintain.
+              I like working on what happens after someone clicks a button. When you send an enquiry
+              here, for example, the site saves it in Google Sheets and sends me an email so I can
+              follow up.
             </p>
             <p className="about-secondary">
-              I also work on digital marketing and build my personal brand.
+              I also share what I learn about AI and automation as I build my personal brand.
             </p>
           </div>
           <div className="education">
@@ -42,9 +44,14 @@ export function About() {
               <p>Saveetha University, Chennai</p>
             </div>
           </div>
-          <a href="#contact" className="text-link">
-            {CONSULTATION_CTA} <ArrowUpRight size={16} aria-hidden="true" />
-          </a>
+          <div className="about-actions">
+            <a className="text-link" href="/resume.pdf" download="Mohammed-Apsal-M-Resume.pdf">
+              Download résumé <Download size={16} aria-hidden="true" />
+            </a>
+            <a href="#contact" className="text-link">
+              {CONSULTATION_CTA} <ArrowUpRight size={16} aria-hidden="true" />
+            </a>
+          </div>
         </Reveal>
       </div>
     </Section>

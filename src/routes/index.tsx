@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Toaster } from "@/components/ui/sonner";
 import { SiteNav } from "@/components/site/nav";
 import { Hero } from "@/components/site/hero";
+import { Experience, Skills } from "@/components/site/background";
 import { About } from "@/components/site/about";
 import { SelectedWork } from "@/components/site/selected-work";
 import { Services } from "@/components/site/services";
@@ -9,9 +10,9 @@ import { Process } from "@/components/site/process";
 import { Contact } from "@/components/site/contact";
 import { Footer } from "@/components/site/footer";
 import { ChatLauncher } from "@/components/site/chat-launcher";
-const title = "Mohammed Apsal M | AI Automation Specialist";
+const title = "Mohammed Apsal M | AI Automation Specialist & Full-Stack Developer";
 const description =
-  "Mohammed Apsal M builds AI assistants, lead qualification workflows, CRM integrations, and workflow automation for service businesses.";
+  "Explore websites, mobile apps, e-commerce and AI workflows by Mohammed Apsal M, a full-stack developer and AI automation specialist in Chennai.";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
@@ -26,7 +27,7 @@ export const Route = createFileRoute("/")({
       { property: "og:image:height", content: "630" },
       {
         property: "og:image:alt",
-        content: "Mohammed Apsal M, AI Automation Specialist",
+        content: "Mohammed Apsal M, AI Automation Specialist and Full-Stack Developer",
       },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: title },
@@ -45,8 +46,10 @@ function Index() {
         <Hero />
         <SelectedWork />
         <Services />
-        <Process />
         <About />
+        <Experience />
+        <Skills />
+        <Process />
         <Contact />
       </main>
       <Footer />

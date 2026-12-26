@@ -1,10 +1,12 @@
 # Portfolio enquiry connection
 
-The existing portfolio form calls its own `/api/enquiry` route. That server validates the form and signs a request to Google Apps Script. The script saves the enquiry in the existing **Portfolio Enquiries → Leads** sheet before confirming receipt. A scheduled worker sends the owner notification to `mohammed@apsalautomation.com` after saving.
+The portfolio form calls its own `/api/enquiry` route. That server validates the form and signs a request to Google Apps Script. The script saves the enquiry in the existing **Portfolio Enquiries → Leads** sheet before confirming receipt. A scheduled worker sends the owner notification to `mohammedapsal16@gmail.com` after saving.
+
+When changing the recipient, update `PORTFOLIO_CONFIG.notificationEmail` in both the saved Apps Script project and this copy of `Code.gs`. The scheduled `sendPendingNotifications` trigger uses the saved project. The website, email drafts and assistant use `src/lib/portfolio-contact.ts` in the Cloudflare build. Keep the visitor's address as the reply-to address.
 
 ## Installed connection — 23 October 2026
 
-On 17 November 2026, the portfolio moved to Netlify at https://apsalautomation.com/. The existing Apps Script web app was updated to Version 2, with owner notifications sent to `mohammed@apsalautomation.com`. The Netlify consultation form confirmed saved receipt, and the work-email test record reached `Sent`.
+On 17 November 2026, the portfolio moved to Netlify at https://apsalautomation.com/. The existing Apps Script web app was updated to Version 2. The Netlify consultation form confirmed saved receipt, and the work-email test record reached `Sent`.
 
 - Portfolio: https://apsalportfolio.vercel.app/#contact
 - Google project: https://script.google.com/home/projects/1RP7hskd1cVeQiTiyObU9L1wfDIiYU_ZjM2aQ8wAKcUBXeLzRO1nsRRIO/edit

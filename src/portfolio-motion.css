@@ -1,0 +1,543 @@
+/* Artwork is fully visible before hydration and when motion is disabled. */
+.portfolio-site {
+  --ease-out: cubic-bezier(0.2, 0.78, 0.23, 1);
+  --spring: cubic-bezier(0.2, 1.48, 0.42, 1);
+}
+.automation-hero em {
+  position: relative;
+  isolation: isolate;
+}
+.ink-stroke {
+  position: absolute;
+  bottom: -0.13em;
+  left: 6%;
+  width: 93%;
+  height: 0.26em;
+  color: var(--portfolio-yellow);
+  z-index: -1;
+  pointer-events: none;
+}
+.automation-hero {
+  position: relative;
+  isolation: isolate;
+}
+.hero-dots {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  color: var(--portfolio-blue);
+}
+.hero-dot-grid {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, #153dcc45 1.05px, transparent 1.5px) 0 0 / 22px 22px;
+  mask-image: radial-gradient(ellipse 33% 49% at 24% 55%, #0003 38%, #0005 68%, black 100%);
+}
+.hero-dot-grid canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  background: var(--portfolio-paper);
+  mask-image: radial-gradient(closest-side, black 78%, transparent);
+}
+.hero-trace {
+  position: absolute;
+}
+.hero-trace circle:last-child {
+  fill: var(--portfolio-paper);
+}
+.trace-intro {
+  top: 66px;
+  left: -22px;
+}
+.trace-intro circle:last-child {
+  fill: var(--portfolio-yellow);
+}
+.trace-center,
+.trace-edge {
+  /* Snap the line art to the nearest grid column and row. */
+  top: 100%;
+  top: round(up, 100%, 22px);
+}
+.trace-center {
+  left: 50%;
+  left: round(nearest, 50%, 22px);
+  translate: -220px -176px;
+}
+.trace-edge {
+  left: 100%;
+  left: round(up, 100%, 22px);
+  translate: -264px -176px;
+}
+.trace-edge circle:last-child {
+  fill: var(--portfolio-mint);
+}
+.trace-signal {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .trace-signal {
+    animation: travel-trace 6s linear infinite;
+  }
+  .trace-center .trace-signal {
+    animation-delay: -2s;
+  }
+  .trace-edge .trace-signal {
+    animation-delay: -4s;
+  }
+  @keyframes travel-trace {
+    0% {
+      stroke-dashoffset: var(--signal-start, 0);
+      opacity: 0;
+    }
+    6%,
+    60% {
+      opacity: 1;
+    }
+    66%,
+    100% {
+      stroke-dashoffset: -100;
+      opacity: 0;
+    }
+  }
+}
+@media (max-width: 1100px) {
+  .trace-intro {
+    top: 44px;
+    left: -66px;
+  }
+  .trace-center {
+    translate: -220px -110px;
+  }
+  .trace-edge {
+    translate: -220px -132px;
+  }
+}
+@media (max-width: 735px) {
+  .hero-dot-grid {
+    mask-image: radial-gradient(ellipse 68% 34% at 42% 32%, #0001 42%, #0004 69%, black 100%);
+  }
+  .trace-signal {
+    animation-duration: 3.6s;
+  }
+  .trace-intro {
+    top: 22px;
+    left: -110px;
+    --signal-start: -46;
+  }
+  .trace-center {
+    left: 0;
+    translate: -132px -66px;
+    --signal-start: -75;
+  }
+  .trace-edge {
+    translate: -176px -154px;
+    --signal-start: -44;
+  }
+}
+.portrait-orbit {
+  position: absolute;
+  left: 4%;
+  width: 93%;
+  aspect-ratio: 1;
+  top: 54%;
+  transform: translateY(-50%) rotate(-17deg) scaleY(0.77);
+  border: 1.5px solid #153dcc60;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.portrait-token {
+  position: absolute;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 12%;
+  aspect-ratio: 1;
+  border-radius: 29%;
+  box-shadow:
+    0 8px 18px #161f4c21,
+    inset 0 1px 1px #ffffff50;
+  pointer-events: none;
+}
+.portrait-token svg {
+  width: 55%;
+  height: 55%;
+  stroke-width: 2.25;
+}
+.code-token {
+  left: 3%;
+  top: 42%;
+  rotate: -10deg;
+  background: var(--portfolio-blue);
+  color: white;
+}
+.workflow-token {
+  right: 3%;
+  top: 56%;
+  rotate: 11deg;
+  background: var(--portfolio-mint);
+  color: #0d5146;
+}
+.portfolio-site .web-thumb {
+  position: relative;
+}
+.open-project {
+  position: absolute;
+  right: 5%;
+  bottom: 7%;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--portfolio-blue);
+  color: white;
+  opacity: 0;
+  z-index: 1;
+}
+.web-thumb:is(:hover, :focus-visible) .open-project {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+  ::view-transition-group(*) {
+    animation-duration: 0.38s;
+    animation-timing-function: cubic-bezier(0.22, 0.75, 0.2, 1);
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 0.2s;
+  }
+  .site-nav {
+    view-transition-name: site-header;
+  }
+  /* Intro sequence. Keep the main headline and portrait available immediately. */
+  .automation-hero-copy h1 > span {
+    animation: headline-in 0.69s var(--ease-out) backwards;
+  }
+  .automation-hero-copy h1 > span + span {
+    animation-delay: 0.09s;
+  }
+  .hero-summary,
+  .automation-hero-actions,
+  .availability,
+  .booking-sample,
+  .portfolio-detail .project-detail-heading {
+    animation: appear-up 0.65s var(--ease-out) 0.16s backwards;
+  }
+  .automation-hero-actions {
+    animation-delay: 0.22s;
+  }
+  .availability {
+    animation-delay: 0.28s;
+  }
+  .booking-sample {
+    animation-delay: 0.47s;
+  }
+  .portrait-orbit,
+  .portrait-disc {
+    animation: open-disc 0.86s var(--ease-out) backwards;
+  }
+  .portrait-lines,
+  .portrait-hello {
+    animation: lift-label 0.52s var(--spring) 0.42s backwards;
+  }
+  .ink-stroke path,
+  .portrait-lines path,
+  .portrait-hello path {
+    stroke-dasharray: 1;
+    animation: sketch-in 0.72s var(--ease-out) 0.5s backwards;
+  }
+  .portrait-hello path {
+    animation-delay: 0.75s;
+    animation-duration: 0.82s;
+  }
+  .portrait-token {
+    animation:
+      lift-label 0.65s var(--spring) 0.38s backwards,
+      drift 2s ease-in-out 1.04s 2;
+    transition: translate 0.42s var(--ease-out);
+    translate: var(--art-x, 0px) var(--art-y, 0px);
+  }
+  .workflow-token {
+    animation-delay: 0.5s, 1.16s;
+    animation-direction: normal, reverse;
+    translate: calc(var(--art-x, 0px) * -1) calc(var(--art-y, 0px) * -1);
+  }
+  .portrait-stage .portrait-disc img {
+    transition: translate 0.55s var(--ease-out);
+    translate: calc(var(--art-x, 0px) * -0.32) calc(var(--art-y, 0px) * -0.3);
+  }
+  .portrait-stage .portrait-hello {
+    transition: translate 0.52s var(--ease-out);
+    translate: calc(var(--art-x, 0px) * 0.55) calc(var(--art-y, 0px) * 0.5);
+  }
+  .availability span:first-child::before {
+    animation: announce 1.7s ease-out 0.8s 2;
+  }
+  .booking-sample[data-playing="true"] .sample-track i[data-played="false"] {
+    animation: sound-wave 0.61s ease-in-out var(--wave-offset, 0s) infinite alternate;
+  }
+  .sample-track i:nth-child(3n) {
+    --wave-offset: -0.22s;
+  }
+  .sample-track i:nth-child(4n + 1) {
+    --wave-offset: -0.41s;
+  }
+  .sample-track i:nth-child(5n) {
+    --wave-offset: -0.57s;
+  }
+  .booking-sample button,
+  .rail-controls button,
+  .portfolio-chat-toggle {
+    transition:
+      scale 0.3s var(--spring),
+      background-color 0.22s,
+      color 0.22s;
+  }
+  .portfolio-site
+    :is(.booking-sample button, .rail-controls button, .portfolio-chat-toggle):enabled:active {
+    scale: 0.91;
+  }
+
+  /* Entry effects begin once the relevant section is on screen. */
+  .portfolio-site .reveal-in {
+    animation: appear-up 0.62s var(--ease-out) backwards;
+  }
+  .portfolio-site .website-list .reveal-in img {
+    animation: frame-in 0.82s var(--ease-out) backwards;
+  }
+  .portfolio-site .flow-art.reveal-in {
+    animation: none;
+  }
+  .flow-art.reveal-in .flow-diagram > * {
+    animation: connect-step 0.45s var(--spring) backwards;
+  }
+  .flow-diagram > :nth-child(1) {
+    --at: 0s;
+  }
+  .flow-diagram > :nth-child(2) {
+    --at: 0.13s;
+  }
+  .flow-diagram > :nth-child(3) {
+    --at: 0.24s;
+  }
+  .flow-diagram > :nth-child(4) {
+    --at: 0.37s;
+  }
+  .flow-diagram > :nth-child(5) {
+    --at: 0.48s;
+  }
+  .flow-art.reveal-in .flow-diagram > :nth-child(n) {
+    animation-delay: var(--at);
+  }
+  .flow-art.reveal-in .flow-result {
+    animation: appear-up 0.46s var(--ease-out) 0.64s backwards;
+  }
+  .web-thumb .open-project {
+    scale: 0.7;
+    translate: -10px 10px;
+    transition:
+      scale 0.38s var(--spring),
+      translate 0.38s var(--ease-out),
+      opacity 0.22s;
+  }
+  .web-thumb:is(:hover, :focus-visible) .open-project {
+    scale: 1;
+    translate: 0;
+  }
+  .service-list details[open] .service-body {
+    animation: appear-up 0.37s var(--ease-out) backwards;
+  }
+  .site-nav .nav-links a {
+    position: relative;
+  }
+  .site-nav .nav-links a::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 5px;
+    height: 2px;
+    background: var(--portfolio-yellow);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.28s var(--ease-out);
+  }
+  .site-nav .nav-links a:is(:hover, :focus-visible, [aria-current="page"])::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+  .site-nav .nav-drawer.is-open {
+    animation: appear-up 0.28s var(--ease-out);
+  }
+  .portfolio-site :is(.site-button-primary, .nav-project-cta) svg {
+    transition: transform 0.32s var(--spring);
+  }
+  .portfolio-site :is(.site-button-primary, .nav-project-cta):is(:hover, :focus-visible) svg {
+    transform: translate(3px, -3px);
+  }
+  .portfolio-site :is(.site-button-primary, .nav-project-cta) {
+    transition:
+      background-color 0.2s,
+      box-shadow 0.3s,
+      translate 0.3s var(--ease-out);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .portrait-stage:hover .portrait-lines {
+      animation:
+        lift-label 0.52s var(--spring) 0.42s backwards,
+        accent-flick 0.43s var(--ease-out);
+    }
+    .skill-grid li svg,
+    .tool-band li img {
+      transition: transform 0.38s var(--spring);
+    }
+    .skill-grid li:hover svg,
+    .tool-band li:hover img {
+      transform: translateY(-4px) rotate(-9deg) scale(1.1);
+    }
+    .portfolio-site :is(.site-button-primary, .nav-project-cta):hover {
+      translate: 0 -2px;
+      box-shadow: 0 8px 18px #153dcc24;
+    }
+    .portfolio-site
+      :is(.booking-sample button, .rail-controls button, .portfolio-chat-toggle):enabled:hover {
+      scale: 1.06;
+    }
+    .work-gallery article:hover .flow-art.reveal-in .flow-diagram > :nth-child(n) {
+      animation-name: connect-step, replay-step;
+      animation-delay: var(--at), var(--at);
+    }
+  }
+  .process-timeline li.reveal-in .process-number {
+    animation: stamp-step 0.54s var(--spring) backwards;
+    animation-delay: inherit;
+  }
+  .process-timeline .process-number {
+    transition:
+      color 0.25s,
+      background-color 0.25s,
+      scale 0.35s var(--spring);
+  }
+  .process-section .process-timeline li:hover .process-number {
+    scale: 1.1;
+    background-color: var(--portfolio-blue);
+  }
+  @media (min-width: 801px) {
+    .process-timeline:has(> li.reveal-in)::before {
+      transform-origin: left;
+      animation: draw-connection 0.78s var(--ease-out) 0.1s backwards;
+    }
+  }
+  @supports (animation-timeline: scroll()) {
+    .reading-progress {
+      position: absolute;
+      inset: auto 28px 0;
+      height: 2px;
+      border-radius: 3px;
+      background: var(--portfolio-yellow);
+      transform-origin: left;
+      animation: read-page linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+}
+@keyframes headline-in {
+  from {
+    opacity: 0.35;
+    translate: 0 16px;
+  }
+}
+@keyframes appear-up {
+  from {
+    opacity: 0;
+    translate: 0 16px;
+  }
+}
+@keyframes open-disc {
+  from {
+    scale: 0.9;
+    translate: 0 10px;
+  }
+}
+@keyframes sketch-in {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes accent-flick {
+  50% {
+    translate: -3px -4px;
+    rotate: -7deg;
+  }
+}
+@keyframes lift-label {
+  from {
+    opacity: 0;
+    scale: 0.65;
+  }
+}
+@keyframes drift {
+  50% {
+    transform: translateY(-6px) rotate(3deg);
+  }
+}
+@keyframes announce {
+  from {
+    box-shadow: 0 0 0 0 #13885966;
+  }
+  to {
+    box-shadow: 0 0 0 9px #13885900;
+  }
+}
+@keyframes sound-wave {
+  from {
+    scale: 1 0.52;
+  }
+  to {
+    scale: 1 1.05;
+  }
+}
+@keyframes frame-in {
+  from {
+    scale: 1.08;
+  }
+}
+@keyframes connect-step {
+  from {
+    scale: 0.67;
+    opacity: 0;
+    translate: -9px 0;
+  }
+}
+@keyframes replay-step {
+  50% {
+    scale: 1.1;
+    translate: 3px -3px;
+  }
+}
+@keyframes read-page {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes stamp-step {
+  from {
+    scale: 0.48;
+    background-color: var(--portfolio-blue);
+  }
+}
+@keyframes draw-connection {
+  from {
+    scale: 0 1;
+  }
+}

@@ -1,68 +1,121 @@
-import { ArrowUpRight, ClipboardList, Mail, Table2 } from "lucide-react";
-import { featuredProjects, projectHref } from "@/lib/projects";
-import { Heading, Section } from "./section";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  AudioLines,
+  Bell,
+  CalendarCheck,
+  ClipboardList,
+  MessageSquareText,
+  Play,
+  UserCheck,
+} from "lucide-react";
+import { featuredProjectIds, findProject, projectHref } from "@/lib/projects";
+import { LinkedInDemo } from "./linkedin-demo";
+import { WebsiteGallery } from "./website-gallery";
 import { Reveal } from "./reveal";
+import { Heading, Section } from "./section";
 
-const enquirySteps = [
-  { name: "Website enquiry", icon: ClipboardList },
-  { name: "Lead saved in Google Sheets", icon: Table2 },
-  { name: "Owner notified by email", icon: Mail },
-];
+const icon = (name: string) => <img alt="" src={`/tools/${name}.svg`} width="44" height="44" />;
+
+const previews = {
+  "voice-assistant-project": {
+    title: "AI voice receptionist",
+    steps: [<AudioLines />, icon("n8n"), icon("google-calendar")],
+    result: "Appointment confirmed",
+    ResultIcon: CalendarCheck,
+  },
+  "hr-leave": {
+    title: "HR leave assistant",
+    steps: [icon("whatsapp-icon"), icon("google-sheets"), <UserCheck />],
+    result: "HR decision shared",
+    ResultIcon: Bell,
+  },
+  "real-estate": {
+    title: "Real estate lead scoring",
+    steps: [icon("whatsapp-icon"), icon("gemini"), <MessageSquareText />],
+    result: "Flag for follow-up",
+    ResultIcon: MessageSquareText,
+  },
+  "enquiry-automation": {
+    title: "Website enquiry alerts",
+    steps: [<ClipboardList />, icon("google-sheets"), icon("gmail")],
+    result: "Enquiry saved",
+    ResultIcon: ClipboardList,
+  },
+};
+
+function WorkflowIllustration({
+  steps,
+  result,
+  ResultIcon,
+}: (typeof previews)[keyof typeof previews]) {
+  return (
+    <Reveal className="flow-art">
+      <div className="flow-diagram" aria-hidden="true">
+        <span>{steps[0]}</span>
+        <ArrowRight />
+        <span>{steps[1]}</span>
+        <ArrowRight />
+        <span>{steps[2]}</span>
+      </div>
+      <div className="flow-result" aria-hidden="true">
+        <ResultIcon size={16} />
+        {result}
+      </div>
+    </Reveal>
+  );
+}
 
 export function SelectedWork() {
   return (
     <Section id="selected-work" className="selected-work-section">
+      <WebsiteGallery />
       <div className="selected-work-heading">
-        <Heading title="Selected work" />
+        <Heading title="AI automation" />
         <a href="/projects" className="text-link">
-          View All Projects <ArrowUpRight size={16} aria-hidden="true" />
+          All projects <ArrowUpRight size={18} aria-hidden="true" />
         </a>
       </div>
-      <div className="selected-work-grid">
-        {featuredProjects.map((project, i) => (
-          <Reveal key={project.id} delay={i * 45} className={project.image ? "" : "featured-wide"}>
-            <article className="selected-work-card panel">
-              <div className="featured-copy">
-                <h3>{project.title}</h3>
-                <p className="card-description">{project.summary}</p>
-                <p className="work-status">{project.status}</p>
-              </div>
-              {project.image ? (
-                <figure className="selected-work-preview">
-                  <img
-                    src={project.image}
-                    alt={project.alt}
-                    width={1919}
-                    height={918}
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </figure>
-              ) : (
-                <div className="selected-work-preview enquiry-preview">
-                  <ol aria-label="Enquiry workflow">
-                    {enquirySteps.map(({ name, icon: Icon }) => (
-                      <li key={name}>
-                        <Icon size={18} aria-hidden="true" />
-                        {name}
-                      </li>
-                    ))}
-                  </ol>
-                </div>
-              )}
+      <div className="work-gallery">
+        {featuredProjectIds.map((id) => {
+          const project = findProject(id);
+          if (!project) return null;
+          const isVoice = id === "voice-assistant-project";
+          const preview = previews[id];
+          const { title } = preview;
+          const href = projectHref(project.id);
+          return (
+            <article key={project.id} className="selected-work-card panel">
               <a
-                href={projectHref(project.id)}
-                className="text-link"
-                aria-label={`View case study: ${project.title}`}
+                href={href}
+                className={`work-cover cover-${project.id}`}
+                aria-label={`View case study: ${title}`}
               >
-                {project.id === "voice-assistant-project"
-                  ? "View Voice Assistant Project"
-                  : "View Case Study"}
-                <ArrowUpRight size={17} aria-hidden="true" />
+                <WorkflowIllustration {...preview} />
               </a>
+              <h3>
+                <a href={href}>{title}</a>
+              </h3>
+              <p className="card-description">{project.summary}</p>
+              <p className="work-status">
+                {project.id === "real-estate"
+                  ? "Built workflow · Implementation preview"
+                  : project.status}
+              </p>
+              {project.demo ? (
+                <LinkedInDemo href={project.demo} />
+              ) : isVoice ? (
+                <a href={`${href}#voice-booking`} className="text-link">
+                  <Play size={15} fill="currentColor" aria-hidden="true" /> Watch the booking demo
+                </a>
+              ) : (
+                <a href={href} className="text-link">
+                  View case study <ArrowUpRight size={17} aria-hidden="true" />
+                </a>
+              )}
             </article>
-          </Reveal>
-        ))}
+          );
+        })}
       </div>
     </Section>
   );

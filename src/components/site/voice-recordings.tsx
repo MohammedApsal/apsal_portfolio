@@ -2,23 +2,20 @@ import { useId } from "react";
 import { voiceRecordings, type VoiceRecording } from "@/lib/voice-recordings";
 import "../../voice-recordings.css";
 
-function RecordingCard({ recording, index }: { recording: VoiceRecording; index: number }) {
+function RecordingCard({ recording }: { recording: VoiceRecording }) {
   const titleId = useId();
   const descriptionId = useId();
   const mediaPath = `/demos/${recording.id}`;
 
   return (
-    <article className="voice-recordings__card" aria-labelledby={titleId}>
-      <div className="voice-recordings__card-heading">
-        <span className="voice-recordings__number">
-          {index === 0 ? "Featured demo" : "Additional test"}
-        </span>
-        <span className="voice-recordings__duration">{recording.durationLabel}</span>
-      </div>
-      <h3 id={titleId}>{recording.title}</h3>
-      <p id={descriptionId} className="voice-recordings__description">
-        {recording.description}
-      </p>
+    <article id={recording.id} className="voice-recordings__card" aria-labelledby={titleId}>
+      <header className="voice-recordings__card-intro">
+        <h3 id={titleId}>{recording.title}</h3>
+        <p className="voice-recordings__duration">{recording.durationLabel}</p>
+        <p id={descriptionId} className="voice-recordings__description">
+          {recording.description}
+        </p>
+      </header>
       <video
         className="voice-recordings__video"
         controls
@@ -69,25 +66,21 @@ export function VoiceRecordings() {
   return (
     <section className="voice-recordings" aria-labelledby={headingId}>
       <div className="voice-recordings__heading">
-        <p className="voice-recordings__eyebrow">Edited browser tests · 18 Oct 2026</p>
-        <h2 id={headingId}>Hear the conversation. See the workflow.</h2>
+        <h2 id={headingId}>Watch the recorded browser tests</h2>
         <p>
-          Two recorded Vapi browser tests. Pauses and contact details have been removed; some screen
-          frames are held briefly for readability. English captions and transcripts are included.
-        </p>
-        <p className="voice-recordings__caption-note">
-          Captions follow the call transcript; punctuation edited for readability.
+          See how the AI assistant handled a booking and a rescheduling request. Both recordings
+          include English captions and transcripts.
         </p>
       </div>
       <div className="voice-recordings__grid">
-        {voiceRecordings.map((recording, index) => (
-          <RecordingCard key={recording.id} recording={recording} index={index} />
+        {voiceRecordings.map((recording) => (
+          <RecordingCard key={recording.id} recording={recording} />
         ))}
       </div>
       <p className="voice-recordings__limitation">
-        These are browser test calls, with n8n coordinating the backend workflow. They demonstrate
-        selected test conversations, not a production telephone service. No telephone number or
-        separate telephony provider is connected.
+        Recorded on 18 October 2026. The videos were edited for privacy and readability. Vapi
+        handled the browser calls and n8n coordinated the workflow. No telephone number or telephony
+        provider is connected.
       </p>
     </section>
   );

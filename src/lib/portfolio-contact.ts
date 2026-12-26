@@ -1,5 +1,5 @@
 export const PORTFOLIO_CONTACT = {
-  email: "mohammed@apsalautomation.com",
+  email: "mohammedapsal16@gmail.com",
   phone: "+91 99523 37599",
   whatsappUrl: "https://wa.me/919952337599",
   projectWhatsAppUrl:

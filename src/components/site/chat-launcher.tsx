@@ -5,13 +5,16 @@ const ChatWidget = lazy(() =>
 );
 export function ChatLauncher() {
   const [loaded, setLoaded] = useState(false);
-  const launchClass =
-    "fixed right-4 bottom-20 z-[60] flex h-12 w-12 items-center justify-center rounded-full bg-[image:var(--gradient-primary)] text-primary-foreground shadow-[var(--glow-primary)] sm:right-6";
   if (loaded)
     return (
       <Suspense
         fallback={
-          <button type="button" disabled className={launchClass} aria-label="Loading AI assistant">
+          <button
+            type="button"
+            disabled
+            className="portfolio-chat-toggle"
+            aria-label="Loading AI assistant"
+          >
             <LoaderCircle size={22} className="animate-spin" aria-hidden="true" />
           </button>
         }
@@ -22,7 +25,7 @@ export function ChatLauncher() {
   return (
     <button
       type="button"
-      className={launchClass}
+      className="portfolio-chat-toggle"
       onClick={() => setLoaded(true)}
       aria-label="Open AI assistant"
     >
